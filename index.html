@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="stule.css">
-    <title>Крестики-нолики с AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>❌</text></svg>">
+    <title>3D Крестики-нолики с AI · Three.js</title>
+
+    <!-- Импорт-карта: Three.js подключён локально (vendor/), без CDN и без сети -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+    </script>
 </head>
 <body>
-    <h1>Крестики-нолики</h1>
-    <div class="board" id="board">
-      <div class="cell" onclick="makeMove(0)"></div>
-      <div class="cell" onclick="makeMove(1)"></div>
-      <div class="cell" onclick="makeMove(2)"></div>
-      <div class="cell" onclick="makeMove(3)"></div>
-      <div class="cell" onclick="makeMove(4)"></div>
-      <div class="cell" onclick="makeMove(5)"></div>
-      <div class="cell" onclick="makeMove(6)"></div>
-      <div class="cell" onclick="makeMove(7)"></div>
-      <div class="cell" onclick="makeMove(8)"></div>
+    <div id="ui">
+        <h1>3D Крестики-нолики</h1>
+        <p id="status">Ваш ход — вы играете за <span class="x-color">X</span></p>
+        <div id="scoreboard">
+            <span>Вы: <b id="score-x">0</b></span>
+            <span>Ничьи: <b id="score-d">0</b></span>
+            <span>AI: <b id="score-o">0</b></span>
+        </div>
+        <div id="controls">
+            <button id="reset-btn">Новая игра</button>
+            <label class="difficulty">
+                Сложность:
+                <select id="difficulty">
+                    <option value="1">Лёгкая</option>
+                    <option value="3">Средняя</option>
+                    <option value="9" selected>Непобедимый</option>
+                </select>
+            </label>
+        </div>
+        <p class="hint">Крутите мышью, чтобы осмотреть поле · колесо — зум</p>
     </div>
-    <script src="script.js"></script>
 
+    <canvas id="scene"></canvas>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
