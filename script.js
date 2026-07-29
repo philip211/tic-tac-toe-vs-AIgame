@@ -36,15 +36,32 @@ scene.background = new THREE.Color(0x0d1b2a);
 scene.fog = new THREE.Fog(0x0d1b2a, 14, 32);
 
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 7.5, 8.5);
+camera.position.set(0, 7.5, 8.5); // задаёт красивый наклон обзора
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.minDistance = 6;
-controls.maxDistance = 20;
+controls.maxDistance = 30;
 controls.maxPolarAngle = Math.PI / 2.05; // не даём уйти под доску
+controls.enablePan = false;               // на телефоне нужно только вращение + зум
+controls.rotateSpeed = 0.7;
 controls.target.set(0, 0, 0);
+
+// Подбираем дистанцию камеры так, чтобы всё поле помещалось в кадр
+// при любом соотношении сторон — критично для вертикальных экранов телефонов.
+function fitCamera() {
+  const aspect = window.innerWidth / window.innerHeight;
+  const R = 5.2; // радиус сферы, охватывающей поле с фигурами
+  const vFov = camera.fov * Math.PI / 180;
+  const distV = R / Math.sin(vFov / 2);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  const distH = R / Math.sin(hFov / 2);
+  const dist = Math.min(28, Math.max(distV, distH) * 1.05);
+  const dir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
+  camera.position.copy(controls.target).add(dir.multiplyScalar(dist));
+  controls.update();
+}
 
 // ---------- Освещение ----------
 scene.add(new THREE.AmbientLight(0xffffff, 0.55));
@@ -194,8 +211,21 @@ canvas.addEventListener('pointermove', (e) => {
   }
 });
 
+// Различаем «тап» (поставить фигуру) и «перетаскивание» (вращение камеры),
+// чтобы OrbitControls и клики не конфликтовали — важно для сенсорных экранов.
+let downX = 0, downY = 0, downT = 0;
+
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.button !== 0) return;
+  downX = e.clientX;
+  downY = e.clientY;
+  downT = performance.now();
+});
+
+canvas.addEventListener('pointerup', (e) => {
+  if (e.button !== 0 && e.pointerType === 'mouse') return;
+  const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+  const dt = performance.now() - downT;
+  if (dist > 8 || dt > 500) return; // это был жест вращения/зума, не тап
   updatePointer(e);
   const idx = pickCell();
   if (idx !== -1) tryHumanMove(idx);
@@ -388,9 +418,11 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  fitCamera();
 });
 
 // ---------- Старт ----------
+fitCamera();
 setStatus('Ваш ход — вы играете за X', 'x');
 updateScore();
 animate();
