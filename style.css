@@ -9,8 +9,12 @@ html, body {
     height: 100%;
     overflow: hidden;
     font-family: "Segoe UI", system-ui, Arial, sans-serif;
-    background: #0d1b2a;
-    color: #e0e1dd;
+    color: #e8edf7;
+    /* dark gradient backdrop, shown through the transparent canvas */
+    background:
+        radial-gradient(1200px 800px at 70% 15%, #1a2a4a 0%, transparent 60%),
+        radial-gradient(1000px 900px at 20% 90%, #2a1030 0%, transparent 55%),
+        linear-gradient(160deg, #060912 0%, #0a1020 55%, #05070e 100%);
 }
 
 #scene {
@@ -26,16 +30,17 @@ html, body {
     top: 0;
     left: 0;
     z-index: 10;
-    padding: 22px 26px;
+    max-width: min(92vw, 460px);
+    padding: 20px 24px;
     pointer-events: none;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
 }
 
 #ui h1 {
-    font-size: clamp(22px, 4vw, 34px);
+    font-size: clamp(22px, 4.4vw, 34px);
     font-weight: 700;
-    letter-spacing: 0.5px;
-    background: linear-gradient(90deg, #4cc9f0, #f72585);
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #7fd8ff, #c9a6ff 55%, #ff9ecb);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -45,26 +50,30 @@ html, body {
     margin-top: 8px;
     font-size: 17px;
     min-height: 22px;
+    font-weight: 500;
     transition: color 0.3s;
 }
 
-.x-color { color: #4cc9f0; font-weight: 700; }
-.o-color { color: #f72585; font-weight: 700; }
+.x-color { color: #7fd8ff; }
+.o-color { color: #ff9ecb; }
 
-#scoreboard {
+#captured {
     margin-top: 14px;
     display: flex;
-    gap: 18px;
+    flex-direction: column;
+    gap: 4px;
     font-size: 15px;
-    opacity: 0.9;
 }
-#scoreboard b { font-size: 18px; }
+.cap-row { display: flex; gap: 8px; align-items: baseline; }
+.cap-label { opacity: 0.6; font-size: 13px; }
+.cap-glyphs { font-size: 20px; line-height: 1; letter-spacing: 1px; color: #dfe7f5; }
 
 #controls {
-    margin-top: 16px;
+    margin-top: 18px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
+    flex-wrap: wrap;
     pointer-events: auto;
 }
 
@@ -72,16 +81,16 @@ html, body {
     pointer-events: auto;
     cursor: pointer;
     border: none;
-    border-radius: 10px;
-    padding: 9px 18px;
+    border-radius: 11px;
+    padding: 10px 20px;
     font-size: 15px;
     font-weight: 600;
-    color: #fff;
-    background: linear-gradient(135deg, #4361ee, #7209b7);
-    box-shadow: 0 4px 14px rgba(67, 97, 238, 0.45);
+    color: #06121f;
+    background: linear-gradient(135deg, #7fd8ff, #a99bff);
+    box-shadow: 0 6px 20px rgba(127, 216, 255, 0.35);
     transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-#reset-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(114, 9, 183, 0.5); }
+#reset-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(169, 155, 255, 0.45); }
 #reset-btn:active { transform: translateY(0); }
 
 .difficulty {
@@ -90,27 +99,27 @@ html, body {
     display: flex;
     align-items: center;
     gap: 8px;
-    opacity: 0.9;
+    opacity: 0.92;
 }
 #difficulty {
     pointer-events: auto;
     cursor: pointer;
-    border-radius: 8px;
-    border: 1px solid rgba(224, 225, 221, 0.3);
-    background: rgba(13, 27, 42, 0.8);
-    color: #e0e1dd;
-    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid rgba(232, 237, 247, 0.28);
+    background: rgba(10, 16, 32, 0.85);
+    color: #e8edf7;
+    padding: 7px 9px;
     font-size: 14px;
 }
 
 .hint {
     margin-top: 16px;
-    font-size: 13px;
-    opacity: 0.55;
+    font-size: 12.5px;
+    line-height: 1.5;
+    opacity: 0.5;
 }
 
 @media (max-width: 600px) {
-    #ui { padding: 16px; }
-    #scoreboard { gap: 12px; }
-    #controls { flex-wrap: wrap; }
+    #ui { padding: 14px 16px; }
+    .hint { font-size: 12px; }
 }
