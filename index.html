@@ -1,25 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="stule.css">
-    <title>Крестики-нолики с AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='27' font-size='27'>♛</text></svg>">
+    <title>Стеклянные шахматы · Three.js</title>
+
+    <!-- Three.js подключён локально (vendor/), без CDN и без сети -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+    </script>
 </head>
 <body>
-    <h1>Крестики-нолики</h1>
-    <div class="board" id="board">
-      <div class="cell" onclick="makeMove(0)"></div>
-      <div class="cell" onclick="makeMove(1)"></div>
-      <div class="cell" onclick="makeMove(2)"></div>
-      <div class="cell" onclick="makeMove(3)"></div>
-      <div class="cell" onclick="makeMove(4)"></div>
-      <div class="cell" onclick="makeMove(5)"></div>
-      <div class="cell" onclick="makeMove(6)"></div>
-      <div class="cell" onclick="makeMove(7)"></div>
-      <div class="cell" onclick="makeMove(8)"></div>
-    </div>
-    <script src="script.js"></script>
+    <div id="ui">
+        <h1>Стеклянные шахматы</h1>
+        <p id="status" class="x-color">Ваш ход.</p>
 
+        <div id="captured">
+            <div class="cap-row"><span class="cap-label">Белые потеряли:</span> <span id="cap-w" class="cap-glyphs">—</span></div>
+            <div class="cap-row"><span class="cap-label">Чёрные потеряли:</span> <span id="cap-b" class="cap-glyphs">—</span></div>
+        </div>
+
+        <div id="controls">
+            <button id="reset-btn">Новая партия</button>
+            <label class="difficulty">
+                Уровень:
+                <select id="difficulty">
+                    <option value="1">Лёгкий</option>
+                    <option value="2" selected>Средний</option>
+                    <option value="3">Сложный</option>
+                </select>
+            </label>
+        </div>
+        <p class="hint">Вы играете белыми снизу · тап по фигуре — выбрать · тап по подсветке — ход · крутите поле пальцем</p>
+    </div>
+
+    <canvas id="scene"></canvas>
+
+    <script type="module" src="script.js"></script>
 </body>
 </html>
